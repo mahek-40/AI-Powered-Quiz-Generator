@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Powered Quiz Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 AI Powered Quiz Generator</h1>
+            <p class="subtitle">Generate high-quality MCQs from PDF or text input</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="tabs">
+                    <button class="tab-button active" onclick="switchTab('text')">📝 Text Input</button>
+                    <button class="tab-button" onclick="switchTab('pdf')">📄 PDF Upload</button>
+                </div>
+
+                <!-- Text Input Tab -->
+                <div id="text-tab" class="tab-content active">
+                    <textarea 
+                        id="text-input" 
+                        placeholder="Paste your text here (minimum 100 characters)..."
+                        rows="10"
+                    ></textarea>
+                    <div class="input-controls">
+                        <label for="num-questions">Number of Questions:</label>
+                        <input type="number" id="num-questions" min="1" max="50" value="5">
+                        <button class="btn btn-primary" onclick="generateFromText()">Generate Quiz</button>
+                    </div>
+                </div>
+
+                <!-- PDF Upload Tab -->
+                <div id="pdf-tab" class="tab-content">
+                    <div class="file-upload-area" id="file-upload-area">
+                        <input type="file" id="pdf-input" accept=".pdf" hidden>
+                        <div class="upload-content">
+                            <span class="upload-icon">📄</span>
+                            <p>Click to upload or drag and drop PDF file</p>
+                            <p class="file-name" id="file-name"></p>
+                        </div>
+                    </div>
+                    <div class="input-controls">
+                        <label for="num-questions-pdf">Number of Questions:</label>
+                        <input type="number" id="num-questions-pdf" min="1" max="50" value="5">
+                        <button class="btn btn-primary" onclick="generateFromPDF()">Generate Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Generating questions... This may take a moment.</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error-message hidden"></div>
+
+            <!-- Results Section -->
+            <div id="results" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Generated Questions</h2>
+                    <div class="download-buttons">
+                        <button class="btn btn-secondary" onclick="downloadMCQs('json')">Download JSON</button>
+                        <button class="btn btn-secondary" onclick="downloadMCQs('pdf')">Download PDF</button>
+                    </div>
+                </div>
+                <div id="mcqs-container"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by NLTK & Hugging Face Transformers</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+

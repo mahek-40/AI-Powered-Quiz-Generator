@@ -1,0 +1,12 @@
+[
+  {
+    "question": "What is data visualization?",
+    "options": {
+      "A": "python",
+      "B": "data visualization",
+      "C": "data point",
+      "D": "information"
+    },
+    "correct_answer": "B"
+  }
+]
